@@ -24,4 +24,9 @@ public class userService
         Optional<User> user=userRepo.findById(id);
         return user.get();
     }
+
+    public void delete(int id)
+    {
+        userRepo.deleteById(id);
+    }
 }
