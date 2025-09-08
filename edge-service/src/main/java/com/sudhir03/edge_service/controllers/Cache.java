@@ -30,10 +30,10 @@ public class Cache
     }
 
     @GetMapping("getdata")
-    @Cacheable(value ="users",key ="#key")
-    public String getData(@RequestParam int key)
+    @Cacheable(value ="users",key ="#id")
+    public String getData(@RequestParam int id)
     {
-        String res=restTemplate.getForObject("http://localhost:8081/getUser?id="+key,String.class);
+        String res=restTemplate.getForObject("http://localhost:8081/getUser?id="+id,String.class);
 //       return redisTemplate.opsForValue().get(key);
         System.out.println("Origin service: "+res);
         return res;

@@ -13,7 +13,7 @@ public class Routes
     {
         return routeLocatorBuilder.routes()
                 .route(p->p
-                        .path("/test")
+                        .path("/**")
                         .uri("http://localhost:8080")
                 ).build();
     }
